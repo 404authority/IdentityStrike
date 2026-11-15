@@ -1,0 +1,45 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Virtual machines and disk images
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.iso
+*.sav
+*.vbox-prev
+
+# Editors
+.vscode/
+.idea/
+
+# Logs and generated outputs
+*.log
+
+# Raw event logs and network captures
+*.evtx
+*.etl
+*.pcap
+*.pcapng
