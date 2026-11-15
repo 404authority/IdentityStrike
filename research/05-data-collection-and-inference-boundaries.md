@@ -90,7 +90,7 @@ The specification also establishes the data-handling requirements for comparing 
 | 3 | Network connection |
 | 10 | Process access |
 | 11 | File creation |
-| 12â€“14 | Registry activity |
+| 12–14 | Registry activity |
 
 These events are candidate sources. Their availability depends on operating system configuration, audit policies, Sysmon configuration and collection permissions.
 

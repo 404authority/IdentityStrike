@@ -1,4 +1,4 @@
-﻿# IdentityStrike â€” Windows Security Event Catalogue
+﻿# IdentityStrike — Windows Security Event Catalogue
 
 **Document status:** Initial research specification
 **Version:** 0.2
@@ -16,7 +16,7 @@ Event availability, field completeness, and investigative value must be validate
 
 ## 2. Authentication Events
 
-### 2.1 Event ID 4624 â€” An account was successfully logged on
+### 2.1 Event ID 4624 — An account was successfully logged on
 
 **Category:** Authentication
 **Typical source:** Domain controller or workstation, depending on the logon activity.
@@ -49,7 +49,7 @@ Event availability, field completeness, and investigative value must be validate
 - The source IP may be absent or may not uniquely identify the originating device.
 - Logon IDs are local to a computer and must not be treated as globally unique identifiers.
 
-### 2.2 Event ID 4625 â€” An account failed to log on
+### 2.2 Event ID 4625 — An account failed to log on
 
 **Category:** Authentication
 **Typical source:** Domain controller or workstation, depending on where the failed logon is recorded.
@@ -81,7 +81,7 @@ Event availability, field completeness, and investigative value must be validate
 - A failed attempt does not establish that an account was compromised.
 - Some fields may be unavailable or populated differently depending on the authentication scenario.
 
-### 2.3 Event ID 4648 â€” A logon was attempted using explicit credentials
+### 2.3 Event ID 4648 — A logon was attempted using explicit credentials
 
 **Category:** Authentication
 **Typical source:** Workstation or other system where the explicit-credential operation is recorded.
@@ -114,7 +114,7 @@ Event availability, field completeness, and investigative value must be validate
 
 ## 3. Privilege and Account-Management Events
 
-### 3.1 Event ID 4672 â€” Special privileges assigned to a new logon
+### 3.1 Event ID 4672 — Special privileges assigned to a new logon
 
 **Category:** Privilege assignment
 **Typical source:** System on which the privileged logon is recorded.
@@ -141,7 +141,7 @@ Event availability, field completeness, and investigative value must be validate
 - It records privileges associated with a logon, not necessarily a change to group membership.
 - Logon identifiers must be interpreted within their originating computer.
 
-### 3.2 Event ID 4720 â€” A user account was created
+### 3.2 Event ID 4720 — A user account was created
 
 **Category:** Account management
 **Typical source:** Domain controller for domain-account creation; local system for local-account creation.
@@ -170,7 +170,7 @@ Event availability, field completeness, and investigative value must be validate
 - The event does not establish the purpose or later use of the account.
 - The source computer and account scope must be recorded to distinguish domain and local account activity.
 
-### 3.3 Event ID 4728 â€” A member was added to a security-enabled global group
+### 3.3 Event ID 4728 — A member was added to a security-enabled global group
 
 **Category:** Group membership change
 **Typical source:** Domain controller for domain security groups.
@@ -201,7 +201,7 @@ Event availability, field completeness, and investigative value must be validate
 - Group membership changes do not independently prove malicious privilege escalation.
 - The affected group's identity and security role must be established independently.
 
-### 3.4 Event ID 4729 â€” A member was removed from a security-enabled global group
+### 3.4 Event ID 4729 — A member was removed from a security-enabled global group
 
 **Category:** Group membership change
 **Typical source:** Domain controller for domain security groups.
@@ -230,7 +230,7 @@ Event availability, field completeness, and investigative value must be validate
 - The event does not establish the reason for the change.
 - It must be interpreted alongside the relevant group, account, and directory state.
 
-### 3.5 Event ID 4732 â€” A member was added to a security-enabled local group
+### 3.5 Event ID 4732 — A member was added to a security-enabled local group
 
 **Category:** Group membership change
 **Typical source:** Computer on which the local group exists.
@@ -261,7 +261,7 @@ Event availability, field completeness, and investigative value must be validate
 - It should be interpreted alongside the relevant host and directory context.
 - The identity of a local group and its membership scope must be established before drawing conclusions.
 
-### 3.6 Event ID 4733 â€” A member was removed from a security-enabled local group
+### 3.6 Event ID 4733 — A member was removed from a security-enabled local group
 
 **Category:** Group membership change
 **Typical source:** Computer on which the local group exists.
@@ -290,7 +290,7 @@ Event availability, field completeness, and investigative value must be validate
 - It does not establish why the change occurred.
 - The affected computer and group scope must be documented.
 
-### 3.7 Event ID 4738 â€” A user account was changed
+### 3.7 Event ID 4738 — A user account was changed
 
 **Category:** Account management
 **Typical source:** Domain controller for domain-account changes; local system for local-account changes.
@@ -321,7 +321,7 @@ Event availability, field completeness, and investigative value must be validate
 
 ## 4. Kerberos Authentication Events
 
-### 4.1 Event ID 4768 â€” A Kerberos authentication ticket (TGT) was requested
+### 4.1 Event ID 4768 — A Kerberos authentication ticket (TGT) was requested
 
 **Category:** Kerberos authentication
 **Typical source:** Domain controller.
@@ -352,7 +352,7 @@ Event availability, field completeness, and investigative value must be validate
 - Event availability and field details depend on domain-controller auditing and event version.
 - A ticket request does not by itself establish successful access to a service.
 
-### 4.2 Event ID 4769 â€” A Kerberos service ticket was requested
+### 4.2 Event ID 4769 — A Kerberos service ticket was requested
 
 **Category:** Kerberos authentication
 **Typical source:** Domain controller.
@@ -447,15 +447,15 @@ No field should be treated as universally available until validated against actu
 
 The event catalogue supports the three research conditions:
 
-**Condition A â€” Event-based**
+**Condition A — Event-based**
 
 Uses individual collected events without cross-event correlation or identity graph context.
 
-**Condition B â€” Correlation-based**
+**Condition B — Correlation-based**
 
 Uses documented relationships between events, such as account identifiers, hostnames, logon identifiers, timestamps, and other available attributes.
 
-**Condition C â€” Identity-enriched**
+**Condition C — Identity-enriched**
 
 Uses the correlated evidence from Condition B and supplements it with relevant Active Directory identity relationships and calculated attack-path context.
 

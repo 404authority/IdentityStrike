@@ -1,4 +1,4 @@
-﻿# IdentityStrike â€” Virtual Lab Architecture
+﻿# IdentityStrike — Virtual Lab Architecture
 
 **Document status:** Proposed architecture
 **Version:** 0.2
@@ -12,15 +12,15 @@ The environment must support the five proposed experimental scenarios and provid
 
 The architecture is designed to support fair comparisons between three investigation conditions:
 
-- **Condition A â€” Event-based:** Individual security events are examined without cross-event correlation or identity graph context.
-- **Condition B â€” Correlation-based:** Security events are correlated using documented attributes such as timestamps, accounts, hosts, and available identifiers.
-- **Condition C â€” Identity-enriched:** Correlated evidence is supplemented with relevant Active Directory identity relationships and calculated attack-path context.
+- **Condition A — Event-based:** Individual security events are examined without cross-event correlation or identity graph context.
+- **Condition B — Correlation-based:** Security events are correlated using documented attributes such as timestamps, accounts, hosts, and available identifiers.
+- **Condition C — Identity-enriched:** Correlated evidence is supplemented with relevant Active Directory identity relationships and calculated attack-path context.
 
 The same underlying experimental activity and evidence should be used across the three conditions wherever possible.
 
 ## 2. Virtual Machines
 
-### VM-01 â€” Windows Server
+### VM-01 — Windows Server
 
 **Role:** Active Directory domain controller.
 
@@ -36,7 +36,7 @@ Planned responsibilities:
 
 The server will contain only laboratory identities and configurations.
 
-### VM-02 â€” Windows 11 Workstation
+### VM-02 — Windows 11 Workstation
 
 **Role:** Domain-joined endpoint.
 
@@ -50,7 +50,7 @@ Planned responsibilities:
 
 The workstation will use laboratory accounts and will not contain real user or client information.
 
-### VM-03 â€” Kali Linux
+### VM-03 — Kali Linux
 
 **Role:** Analysis and development environment.
 
@@ -122,9 +122,9 @@ No IP addresses or domain names are treated as final until the network is config
 
 | VM | RAM | CPU | Proposed disk |
 |---|---:|---:|---:|
-| Windows Server | 4â€“6 GB | 2 cores | 60â€“80 GB |
-| Windows 11 workstation | 4â€“6 GB | 2 cores | 64â€“80 GB |
-| Kali Linux | 6â€“8 GB when running alongside Windows VMs | 2â€“4 cores | Existing disk |
+| Windows Server | 4–6 GB | 2 cores | 60–80 GB |
+| Windows 11 workstation | 4–6 GB | 2 cores | 64–80 GB |
+| Kali Linux | 6–8 GB when running alongside Windows VMs | 2–4 cores | Existing disk |
 
 These are preliminary allocations, not mandatory minimums. Final settings will depend on installation requirements, available host resources, and actual performance.
 

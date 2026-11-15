@@ -84,15 +84,15 @@ The study will pursue the following objectives:
 
 The study will examine the following preliminary hypotheses.
 
-**H1 â€” Event Correlation Hypothesis**
+**H1 — Event Correlation Hypothesis**
 
 Correlating related security events using documented attributes will provide additional investigative information compared with analysing individual events independently.
 
-**H2 â€” Identity Context Hypothesis**
+**H2 — Identity Context Hypothesis**
 
 Enriching correlated security-event evidence with relevant Active Directory identity relationships will improve at least some measurable aspects of investigation outcomes compared with conventional event correlation.
 
-**H3 â€” Investigation Quality Hypothesis**
+**H3 — Investigation Quality Hypothesis**
 
 Identity-context enrichment may improve the completeness and traceability of investigation findings by providing additional information about identities, permissions, and potential access relationships.
 
@@ -110,6 +110,6 @@ The same underlying experimental activity and corresponding collected evidence w
 
 | Condition | Description |
 |---|---|
-| **A â€” Event-based** | Individual security events are examined without cross-event correlation or identity graph context. |
-| **B â€” Correlation-based** | Related security events are correlated using documented attributes such as timestamps, accounts, hosts, and available identifiers. |
-| **C â€” Identity-enriched** | Correlated security-event evidence is enriched with relevant Active Directory
+| **A — Event-based** | Individual security events are examined without cross-event correlation or identity graph context. |
+| **B — Correlation-based** | Related security events are correlated using documented attributes such as timestamps, accounts, hosts, and available identifiers. |
+| **C — Identity-enriched** | Correlated security-event evidence is enriched with relevant Active Directory

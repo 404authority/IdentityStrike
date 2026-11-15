@@ -9,8 +9,8 @@
 
 This document critically examines two existing research frameworks relevant to IdentityStrike:
 
-1. **HADES** â€” Active Directory attack detection and investigation.
-2. **VACIR** â€” Active Directory attack-path remediation.
+1. **HADES** — Active Directory attack detection and investigation.
+2. **VACIR** — Active Directory attack-path remediation.
 
 The purpose is to understand their research contributions, identify areas of overlap with IdentityStrike, establish appropriate research boundaries, and avoid presenting existing capabilities as original contributions.
 
@@ -165,15 +165,15 @@ IdentityStrike will investigate whether enriching correlated security-event evid
 
 The proposed experiment will compare three investigation conditions:
 
-**Condition A â€” Event-based investigation**
+**Condition A — Event-based investigation**
 
 Individual security events are examined without cross-event correlation or identity graph context.
 
-**Condition B â€” Correlation-based investigation**
+**Condition B — Correlation-based investigation**
 
 Related security events are correlated using documented attributes such as timestamps, accounts, hosts, and available identifiers.
 
-**Condition C â€” Identity-enriched investigation**
+**Condition C — Identity-enriched investigation**
 
 Correlated security-event evidence is enriched with relevant Active Directory identity relationships and calculated attack-path context.
 

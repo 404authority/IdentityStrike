@@ -1,4 +1,4 @@
-﻿# IdentityStrike â€” Experiment Register
+﻿# IdentityStrike — Experiment Register
 
 **Document status:** Initial experimental management specification
 **Version:** 0.2
@@ -40,11 +40,11 @@ Each experiment should be evaluated under the three investigation conditions whe
 
 IdentityStrike uses three investigation conditions:
 
-### Condition A â€” Event-based
+### Condition A — Event-based
 
 Individual security events are examined without cross-event correlation or identity graph context.
 
-### Condition B â€” Correlation-based
+### Condition B — Correlation-based
 
 Security events are correlated using documented attributes such as:
 
@@ -55,7 +55,7 @@ Security events are correlated using documented attributes such as:
 - Available event identifiers.
 - Other validated matching attributes.
 
-### Condition C â€” Identity-enriched
+### Condition C — Identity-enriched
 
 The correlated evidence from Condition B is supplemented with relevant Active Directory identity relationships and calculated attack-path context.
 
@@ -178,7 +178,7 @@ An experiment may be completed but unsuitable for a particular evaluation if req
 
 Create a separate evaluation record for each experiment run.
 
-### 5.1 Condition A â€” Event-based
+### 5.1 Condition A — Event-based
 
 **Evidence supplied:**
 
@@ -196,7 +196,7 @@ Create a separate evaluation record for each experiment run.
 
 **Limitations:**
 
-### 5.2 Condition B â€” Correlation-based
+### 5.2 Condition B — Correlation-based
 
 **Evidence supplied:**
 
@@ -218,7 +218,7 @@ Create a separate evaluation record for each experiment run.
 
 **Limitations:**
 
-### 5.3 Condition C â€” Identity-enriched
+### 5.3 Condition C — Identity-enriched
 
 **Evidence supplied:**
 

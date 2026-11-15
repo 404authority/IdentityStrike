@@ -72,9 +72,9 @@ IdentityStrike will investigate whether enriching correlated security-event evid
 
 The proposed experimental comparison will examine three conditions:
 
-- **Condition A â€” Event-based:** Investigation using individual security events without cross-event correlation or identity graph context.
-- **Condition B â€” Correlation-based:** Investigation using correlated security events based on documented attributes such as timestamps, accounts, hosts, and available identifiers.
-- **Condition C â€” Identity-enriched:** Investigation using correlated security-event evidence enriched with relevant Active Directory identity relationships and calculated attack-path context.
+- **Condition A — Event-based:** Investigation using individual security events without cross-event correlation or identity graph context.
+- **Condition B — Correlation-based:** Investigation using correlated security events based on documented attributes such as timestamps, accounts, hosts, and available identifiers.
+- **Condition C — Identity-enriched:** Investigation using correlated security-event evidence enriched with relevant Active Directory identity relationships and calculated attack-path context.
 
 The conditions will be evaluated against equivalent underlying experimental activity wherever possible.
 

@@ -318,20 +318,20 @@ Proposed directory structure:
 
 ```text
 experiments/
-â”œâ”€â”€ experiment-register.md
-â”œâ”€â”€ ground-truth/
-â”‚   â”œâ”€â”€ scenario-definitions/
-â”‚   â””â”€â”€ runs/
-â”œâ”€â”€ collected-evidence/
-â”‚   â”œâ”€â”€ windows-security/
-â”‚   â”œâ”€â”€ sysmon/
-â”‚   â”œâ”€â”€ powershell/
-â”‚   â””â”€â”€ active-directory/
-â”œâ”€â”€ investigation-output/
-â”‚   â”œâ”€â”€ condition-a/
-â”‚   â”œâ”€â”€ condition-b/
-â”‚   â””â”€â”€ condition-c/
-â””â”€â”€ analysis/
+├── experiment-register.md
+├── ground-truth/
+│   ├── scenario-definitions/
+│   └── runs/
+├── collected-evidence/
+│   ├── windows-security/
+│   ├── sysmon/
+│   ├── powershell/
+│   └── active-directory/
+├── investigation-output/
+│   ├── condition-a/
+│   ├── condition-b/
+│   └── condition-c/
+└── analysis/
 ```
 
 The exact file formats and schemas will be finalised during implementation.

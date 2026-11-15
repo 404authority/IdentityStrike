@@ -1,4 +1,4 @@
-﻿# IdentityStrike â€” Experimental Scenario Design
+﻿# IdentityStrike — Experimental Scenario Design
 
 **Document status:** Proposed experimental design
 **Version:** 0.2
@@ -35,7 +35,7 @@ All scenarios must follow these principles:
 
 ## 3. Proposed Scenarios
 
-### EXP-001 â€” Normal Authentication Baseline
+### EXP-001 — Normal Authentication Baseline
 
 **Category:** Benign activity
 
@@ -62,7 +62,7 @@ A successful authentication event should not automatically be classified as susp
 
 Establishes a baseline for ordinary authentication and provides benign evidence for comparison across the three investigation conditions.
 
-### EXP-002 â€” Controlled Failed Authentication Activity
+### EXP-002 — Controlled Failed Authentication Activity
 
 **Category:** Security-relevant activity
 
@@ -88,7 +88,7 @@ Determine whether the available evidence supports identification of repeated fai
 
 Tests the value of event-level evidence and correlation when examining repeated authentication failures.
 
-### EXP-003 â€” Controlled Security-Group Membership Change
+### EXP-003 — Controlled Security-Group Membership Change
 
 **Category:** Security-relevant activity
 
@@ -118,7 +118,7 @@ Tests the contribution of directory relationships to the interpretation of a sec
 
 The experiment must distinguish the recorded membership change from any inferred privilege impact. The significance of the change depends on the actual permissions and role of the affected group.
 
-### EXP-004 â€” Controlled Multi-Stage Identity Activity
+### EXP-004 — Controlled Multi-Stage Identity Activity
 
 **Category:** Security-relevant activity
 
@@ -156,7 +156,7 @@ Investigators must distinguish temporal proximity and recorded relationships fro
 
 This is the primary candidate for evaluating the difference between event-level analysis, event correlation, and identity-context enrichment.
 
-### EXP-005 â€” Benign Administrative Group Change
+### EXP-005 — Benign Administrative Group Change
 
 **Category:** Benign activity
 
@@ -199,19 +199,19 @@ These are proposed scenarios. Their final design will depend on the capabilities
 
 Each applicable scenario will be assessed under the following conditions.
 
-### Condition A â€” Individual Event Analysis
+### Condition A — Individual Event Analysis
 
 The investigator receives the relevant individual security-event records.
 
 No cross-event correlation or Active Directory relationship enrichment is provided.
 
-### Condition B â€” Correlated Event Analysis
+### Condition B — Correlated Event Analysis
 
 The investigator receives the same underlying event evidence, with documented correlations based on available identifiers, timestamps, hosts, and account relationships.
 
 No additional Active Directory attack-path context is provided.
 
-### Condition C â€” Correlated Event Analysis with Identity Context
+### Condition C — Correlated Event Analysis with Identity Context
 
 The investigator receives the same event evidence and correlation information as Condition B, together with relevant Active Directory identity records and relationships.
 

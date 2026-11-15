@@ -1,4 +1,4 @@
-﻿# IdentityStrike â€” Event Data Schema
+﻿# IdentityStrike — Event Data Schema
 
 **Document status:** Proposed technical specification
 **Version:** 0.2

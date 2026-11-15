@@ -37,9 +37,9 @@ The study will compare three investigation conditions using controlled laborator
 
 | Condition | Investigation approach |
 |---|---|
-| **A â€” Event-based** | Investigate individual security events without cross-event correlation or identity graph context. |
-| **B â€” Correlation-based** | Correlate related security events using documented attributes such as timestamps, accounts, hosts, and other available identifiers. |
-| **C â€” Identity-enriched** | Use correlated security-event evidence enriched with relevant Active Directory identity relationships and calculated attack-path context. |
+| **A — Event-based** | Investigate individual security events without cross-event correlation or identity graph context. |
+| **B — Correlation-based** | Correlate related security events using documented attributes such as timestamps, accounts, hosts, and other available identifiers. |
+| **C — Identity-enriched** | Use correlated security-event evidence enriched with relevant Active Directory identity relationships and calculated attack-path context. |
 
 The conditions will be evaluated against equivalent underlying experimental activity wherever possible.
 
@@ -107,22 +107,22 @@ Only synthetic identities and researcher-controlled laboratory data will be used
 
 ```text
 IdentityStrike/
-â”œâ”€â”€ README.md
-â”œâ”€â”€ research/
-â”‚   â”œâ”€â”€ 01-research-proposal.md
-â”‚   â”œâ”€â”€ 02-literature-review.md
-â”‚   â”œâ”€â”€ 03-critical-paper-analysis.md
-â”‚   â”œâ”€â”€ 04-research-direction.md
-â”‚   â”œâ”€â”€ 05-data-collection-and-inference-boundaries.md
-â”‚   â””â”€â”€ 06-experimental-data-model.md
-â”œâ”€â”€ documentation/
-â”‚   â”œâ”€â”€ event-data-schema.md
-â”‚   â”œâ”€â”€ lab-architecture.md
-â”‚   â””â”€â”€ windows-event-catalog.md
-â”œâ”€â”€ experiments/
-â”‚   â”œâ”€â”€ experiment-register.md
-â”‚   â””â”€â”€ scenario-design.md
-â””â”€â”€ evidence/
+├── README.md
+├── research/
+│   ├── 01-research-proposal.md
+│   ├── 02-literature-review.md
+│   ├── 03-critical-paper-analysis.md
+│   ├── 04-research-direction.md
+│   ├── 05-data-collection-and-inference-boundaries.md
+│   └── 06-experimental-data-model.md
+├── documentation/
+│   ├── event-data-schema.md
+│   ├── lab-architecture.md
+│   └── windows-event-catalog.md
+├── experiments/
+│   ├── experiment-register.md
+│   └── scenario-design.md
+└── evidence/
 ```
 
 Additional implementation and analysis directories may be introduced as the research develops.
