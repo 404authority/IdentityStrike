@@ -1,6 +1,6 @@
 # Implementation status
 
-**Version:** 0.2.0 research prototype  
+**Version:** 0.3.0 research prototype  
 **Status:** Core processing, read-only collectors, membership-chain analysis, and binary evaluation implemented; laboratory and empirical validation pending.
 
 ## Implemented
