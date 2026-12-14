@@ -8,11 +8,13 @@
 - JSON Lines input/output and SHA-256 helper.
 - Event validation and UTC timestamp normalisation.
 - Explainable time-bounded event correlation.
-- SID-first, GUID-second, unique domain-qualified account-name enrichment.
+- SID-first, GUID-second, unique domain-qualified account-name enrichment; ambiguous duplicate SIDs/GUIDs are rejected.
+- Related-identity event references can participate in correlation and enrichment.
 - Read-only Windows Security Event Log collector.
 - Read-only AD snapshot collector for users, groups, computers, and direct memberships.
 - Membership-chain traversal to researcher-designated group targets.
-- Binary evaluation metrics: confusion matrix, precision, recall, and F1.
+- Binary evaluation metrics: confusion matrix, accuracy, precision, recall, and F1.
+- Paired, class-stratified bootstrap confidence intervals and pairwise A/B/C metric differences.
 - Experiment run manifests with SHA-256 artifact hashes, UTC timestamp, condition, software version, and privacy-conscious path handling.
 - Analyst worksheet and predeclared completeness-scoring rubric for A/B/C runs.
 - Synthetic fixtures, automated tests, CI workflow, evidence-handling and methodology documentation.
@@ -20,10 +22,10 @@
 ## Not yet implemented or validated
 
 - Execution and verification of collectors in the IdentityStrike Windows Server/Windows 11 domain lab.
-- Native EVTX parsing and comprehensive event-specific field mapping.
+- Native EVTX parsing and comprehensive event-specific field mapping; the Windows collector currently applies only conservative common-field mappings and preserves raw EventData.
 - Effective-permission and ACL analysis, trusts, GPOs, delegation, sessions, and resource access modelling.
 - Full attack-path analysis; current graph output is membership-chain reachability only.
-- Statistical confidence intervals, paired significance tests, and experiment-run orchestration.
+- Confirmatory paired significance tests, power analysis, and automated experiment-run orchestration.
 - Empirical comparison of Conditions A, B, and C using independently collected lab data.
 
 ## Evidence boundary
