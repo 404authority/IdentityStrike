@@ -79,6 +79,29 @@ class EnrichmentTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             enrich_correlations([], [], identities, directory_snapshot_id="snap")
 
+    def test_does_not_fall_back_to_account_name_when_sid_is_unmatched(self):
+        records = [event("e1", "2026-01-01T00:00:00Z", sid="S-1-5-21-unknown")]
+        correlations = [{"correlation_id": "c1", "event_record_ids": ["e1"]}]
+        identities = [{
+            "identity_id": "i1", "object_sid": "S-1-5-21-known",
+            "account_name": "alice", "domain": "LAB",
+        }]
+        result = enrich_correlations(records, correlations, identities, directory_snapshot_id="snap")
+        self.assertEqual(result[0]["identity_references"], [])
+
+    def test_uses_domain_qualified_name_only_when_stronger_ids_absent(self):
+        record = event("e1", "2026-01-01T00:00:00Z")
+        record["subject"] = {"account_name": "alice", "domain": "LAB"}
+        identities = [{
+            "identity_id": "i1", "account_name": "alice",
+            "domain": "lab", "object_type": "user",
+        }]
+        result = enrich_correlations(
+            [record], [{"correlation_id": "c1", "event_record_ids": ["e1"]}],
+            identities, directory_snapshot_id="snap",
+        )
+        self.assertEqual(result[0]["identity_references"][0]["match_method"], "domain_qualified_account_name")
+
     def test_enriches_related_identity_references(self):
         records = [event("e1", "2026-01-01T00:00:00Z")]
         records[0]["related_identities"] = [{"account_sid": "S-1-5-21-200"}]
