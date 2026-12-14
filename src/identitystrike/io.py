@@ -43,6 +43,6 @@ def write_json(path: str | Path, value: Any) -> None:
     """Write a UTF-8 JSON document, creating its parent directory if needed."""
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    with destination.open("w", encoding="utf-8", newline="\\n") as handle:
+    with destination.open("w", encoding="utf-8", newline="\n") as handle:
         json.dump(value, handle, indent=2, sort_keys=True, ensure_ascii=False)
-        handle.write("\\n")
+        handle.write("\n")
