@@ -14,7 +14,15 @@ if([string]::IsNullOrWhiteSpace($parent)){$parent="."}
 if(-not(Test-Path -LiteralPath $parent)){New-Item -ItemType Directory -Path $parent -Force|Out-Null}
 # Read-only local collector. It does not alter audit policy, clear logs, or transmit data.
 $filter=@{LogName=$LogName;StartTime=$Since;Id=$EventId}
-$events=@(Get-WinEvent -FilterHashtable $filter -MaxEvents $MaxEvents -ErrorAction Stop)
+try {
+ $events=@(Get-WinEvent -FilterHashtable $filter -MaxEvents $MaxEvents -ErrorAction Stop)
+} catch {
+ if($_.FullyQualifiedErrorId -match 'NoMatchingEventsFound' -or $_.Exception.Message -match 'No events were found'){
+  $events=@()
+ } else {
+  throw
+ }
+}
 
 function Get-EventValue {
  param([System.Collections.IDictionary]$Data,[string[]]$Names)
@@ -92,4 +100,5 @@ try {
  }
 } finally {$writer.Dispose()}
 Write-Host "Exported $($events.Count) event(s) to $fullPath"
+if($events.Count -eq 0){Write-Warning "No matching events were returned for the selected time range and event IDs. This does not prove the activity did not occur."}
 Write-Warning "Exports may contain sensitive identity and host metadata. Store securely; never commit raw evidence to GitHub."
