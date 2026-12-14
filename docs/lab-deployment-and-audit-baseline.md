@@ -26,8 +26,8 @@ Use the following example only if it does not conflict with another virtual netw
 
 | Machine | Hostname | IPv4 | DNS |
 |---|---|---|---|
-| Windows Server | `IS-DC01` | `10.10.10.10/24` | `10.10.10.10` |
-| Windows 11 | `IS-WKS01` | `10.10.10.20/24` | `10.10.10.10` |
+| Windows Server | `IdentityStrike-DC01` | `10.10.10.10/24` | `10.10.10.10` |
+| Windows 11 | `IdentityStrike-WKS01` | `10.10.10.20/24` | `10.10.10.10` |
 
 - Domain DNS name: `lab.example`
 - NetBIOS name: `LAB`
@@ -53,7 +53,7 @@ If a static address already exists, inspect it before making changes; do not bli
 ## 3. Prepare the Server VM
 
 1. Install Windows Server 2022 Desktop Experience in the dedicated VM.
-2. Rename it to `IS-DC01` and restart.
+2. Rename it to `IdentityStrike-DC01` and restart.
 3. Configure the static IP and DNS from the table above.
 4. Verify the network adapter and address.
 5. Take a VirtualBox snapshot named `Server-clean-before-AD`.
@@ -61,7 +61,7 @@ If a static address already exists, inspect it before making changes; do not bli
 Set the hostname from an elevated PowerShell session if required:
 
 ```powershell
-Rename-Computer -NewName "IS-DC01" -Restart
+Rename-Computer -NewName "IdentityStrike-DC01" -Restart
 ```
 
 After restart, install AD DS tools and promote this dedicated VM to a new forest:
@@ -81,7 +81,7 @@ Get-ADForest | Format-List Name,RootDomain
 dcdiag /q
 ```
 
-Resolve any domain-controller or DNS errors before joining the workstation. Take a snapshot named `IS-DC01-ADDS-configured`.
+Resolve any domain-controller or DNS errors before joining the workstation. Take a snapshot named `IdentityStrike-DC01-ADDS-configured`.
 
 ## 4. Create synthetic lab identities and a test group
 
@@ -111,7 +111,7 @@ These accounts and the group are synthetic research objects. The test group is n
 
 ## 5. Join the Windows 11 guest
 
-1. Rename the guest to `IS-WKS01` and restart.
+1. Rename the guest to `IdentityStrike-WKS01` and restart.
 2. Configure its static IP as `10.10.10.20/24` and DNS as `10.10.10.10`.
 3. Confirm it can resolve the domain controller using the domain DNS server.
 4. Join the domain from an elevated PowerShell session:
@@ -128,7 +128,7 @@ nltest /dsgetdc:lab.example
 Resolve-DnsName lab.example
 ```
 
-Take a snapshot named `IS-WKS01-domain-joined`.
+Take a snapshot named `IdentityStrike-WKS01-domain-joined`.
 
 ## 6. Configure the required audit subcategories
 
@@ -199,7 +199,7 @@ If no records appear, verify the action, event source, time range, audit policy,
 Run the Windows event collector locally on each Windows machine for its own Security log. Use a destination outside the Git working tree:
 
 ```powershell
-.\scripts\Collect-SecurityEvents.ps1 -Since (Get-Date).AddHours(-2) -OutputPath "E:\IdentityStrike-Evidence\IS-DC01-events.jsonl"
+.\scripts\Collect-SecurityEvents.ps1 -Since (Get-Date).AddHours(-2) -OutputPath "E:\IdentityStrike-Evidence\IdentityStrike-DC01-events.jsonl"
 ```
 
 Repeat on the workstation with a distinct output filename.
