@@ -23,6 +23,8 @@ def find_membership_paths(
         identity_id = item.get("identity_id")
         if not identity_id:
             continue
+        if not isinstance(identity_id, str):
+            raise ValueError("identity_id values must be strings")
         if identity_id in identity_by_id:
             raise ValueError(f"duplicate identity_id: {identity_id}")
         identity_by_id[str(identity_id)] = item
