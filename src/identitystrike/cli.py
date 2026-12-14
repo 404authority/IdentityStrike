@@ -78,8 +78,7 @@ def main(argv: list[str] | None = None) -> int:
             write_jsonl(args.output, result); print(f"Wrote {len(result)} membership path(s)."); return 0
         if args.command == "evaluate":
             result = evaluate_findings(read_jsonl(args.predictions), read_jsonl(args.ground_truth))
-            with open(args.output, "w", encoding="utf-8") as handle:
-                json.dump(result, handle, indent=2); handle.write("\n")
+            write_json(args.output, result)
             print(f"F1={result['f1']:.3f}; precision={result['precision']:.3f}; recall={result['recall']:.3f}")
             return 0
         if args.command == "compare":
@@ -92,8 +91,7 @@ def main(argv: list[str] | None = None) -> int:
                 },
                 resamples=args.resamples, seed=args.seed, confidence_level=args.confidence_level,
             )
-            with open(args.output, "w", encoding="utf-8", newline="\n") as handle:
-                json.dump(result, handle, indent=2); handle.write("\n")
+            write_json(args.output, result)
             print(f"Compared {result['sample_count']} scenarios across A/B/C using {result['resamples']} paired bootstrap resamples.")
             return 0
         if args.command == "record-run":
