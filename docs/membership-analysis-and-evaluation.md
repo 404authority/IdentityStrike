@@ -2,18 +2,18 @@
 
 ## Membership chain command
 
-The graph command follows exported direct group-membership edges from an identity to a group explicitly designated by the researcher as a privileged target.
+The graph command follows exported direct group-membership edges from an identity to a group explicitly designated by the researcher as a selected target.
 
 ```powershell
 identitystrike membership-paths `
   --identities evidence\identities.jsonl `
   --relationships evidence\relationships.jsonl `
-  --privileged-group-id 'ad-<target-group-object-guid>' `
+  --target-group-id 'ad-<target-group-object-guid>' `
   --max-depth 8 `
   --output derived\membership-paths.jsonl
 ```
 
-The target group ID must be copied from the corresponding identity record. The tool does not guess which groups are privileged. Multiple target groups can be supplied by repeating `--privileged-group-id`.
+The target group ID must be copied from the corresponding identity record. The tool does not guess which groups are of interest. Multiple target groups can be supplied by repeating `--target-group-id`.
 
 **Interpretation boundary:** output means only that a chain of recorded direct `member_of` edges connects the starting identity to the specified group in the supplied snapshot. It does not establish effective permissions, privilege use, exploitability, access to a resource, or a viable attack path. This prototype does not parse ACLs, trusts, GPOs, delegation, sessions, local group membership, or resource permissions.
 
