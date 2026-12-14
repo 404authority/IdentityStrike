@@ -9,8 +9,9 @@ from .events import normalise_event, parse_timestamp
 
 def _identity_keys(event: dict[str, Any]) -> set[tuple[str, str]]:
     keys: set[tuple[str, str]] = set()
-    for section in ("subject", "target"):
-        identity = event.get(section) or {}
+    references = [event.get("subject") or {}, event.get("target") or {}]
+    references.extend(event.get("related_identities") or [])
+    for identity in references:
         sid = identity.get("account_sid")
         if sid:
             keys.add(("sid", str(sid).casefold()))
@@ -32,6 +33,9 @@ def correlate_events(
     if min_shared_events < 2:
         raise ValueError("min_shared_events must be >= 2")
     normalised = [normalise_event(event) for event in events]
+    record_ids = [item["event_record_id"] for item in normalised]
+    if len(record_ids) != len(set(record_ids)):
+        raise ValueError("event_record_id values must be unique within an input dataset")
     ordered = sorted(normalised, key=lambda item: parse_timestamp(item["timestamp_utc"]))
     groups: list[list[dict[str, Any]]] = []
     for event in ordered:
@@ -54,6 +58,7 @@ def correlate_events(
             for duplicate in matches[1:]:
                 primary.extend(duplicate)
                 groups.remove(duplicate)
+            primary.sort(key=lambda item: parse_timestamp(item["timestamp_utc"]))
 
     correlations: list[dict[str, Any]] = []
     for index, group in enumerate(groups, start=1):
@@ -63,8 +68,6 @@ def correlate_events(
         for event in group:
             keys = _identity_keys(event)
             shared = keys if shared is None else shared & keys
-        # The group may be connected transitively; report the explicit shared keys
-        # only when one key is common to every event.
         matching = sorted(shared or set())
         correlations.append({
             "correlation_id": f"corr-{index:06d}",
