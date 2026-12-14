@@ -46,6 +46,7 @@ def evaluate_findings(
     return {
         "sample_count": len(truth), "true_positive": tp, "false_positive": fp,
         "false_negative": fn, "true_negative": tn,
+        "accuracy": (tp + tn) / len(truth) if truth else 0.0,
         "precision": precision, "recall": recall, "f1": f1,
         "limitations": [
             "Metrics are meaningful only when ground truth is independently established.",
