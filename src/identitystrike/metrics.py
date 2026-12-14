@@ -11,8 +11,8 @@ def evaluate_findings(
 ) -> dict[str, Any]:
     """Compute binary precision/recall/F1 using unique keys and explicit labels.
 
-    Both files must contain {key, relevant: bool}. Missing or duplicate keys fail
-    closed rather than silently biasing the score.
+    Both files must contain {key, relevant: bool}. Missing, duplicate, or empty
+    datasets fail closed rather than silently producing misleading scores.
     """
     def index(records: list[dict[str, Any]], label: str) -> dict[str, bool]:
         output: dict[str, bool] = {}
@@ -30,6 +30,8 @@ def evaluate_findings(
 
     predicted = index(predictions, "prediction")
     truth = index(ground_truth, "ground_truth")
+    if not truth:
+        raise ValueError("evaluation dataset must contain at least one scenario")
     if set(predicted) != set(truth):
         missing = sorted(set(truth) - set(predicted))
         extra = sorted(set(predicted) - set(truth))
