@@ -119,6 +119,7 @@ class MetricsTests(unittest.TestCase):
         pred = [{"scenario_id":"a","relevant":True},{"scenario_id":"b","relevant":True},{"scenario_id":"c","relevant":False}]
         result = evaluate_findings(pred, truth)
         self.assertEqual((result["true_positive"],result["false_positive"],result["false_negative"],result["true_negative"]),(1,1,1,0))
+        self.assertAlmostEqual(result["accuracy"],0.0)
         self.assertAlmostEqual(result["precision"],0.5)
         self.assertAlmostEqual(result["recall"],0.5)
         self.assertAlmostEqual(result["f1"],0.5)
