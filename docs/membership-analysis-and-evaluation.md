@@ -27,4 +27,4 @@ identitystrike evaluate --predictions results\condition-c.jsonl --ground-truth e
 
 Run separately for Conditions A, B, and C against the same scenario set. Preserve the raw predictions, ground truth, tool version, configuration, and output hashes. Report counts alongside rates; do not compare runs with different scenario populations without explaining the difference.
 
-The metrics module calculates binary precision, recall, F1, and the confusion matrix. It does not calculate confidence intervals, statistical significance, analyst time, or evidence completeness. Those must be recorded and analysed separately according to a pre-defined protocol.
+The metrics module calculates binary accuracy, precision, recall, F1, and the confusion matrix. The `compare` command adds paired class-stratified bootstrap confidence intervals for condition metrics and pairwise differences. These are descriptive uncertainty summaries, not p-values or proof of equivalence. Analyst time and evidence completeness remain separate outcomes and must be recorded using the pre-defined worksheet. See [statistical comparison protocol](../research/09-statistical-comparison-protocol.md).
