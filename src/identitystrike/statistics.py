@@ -59,16 +59,13 @@ def compare_conditions(
     if not 0.5 < confidence_level < 1:
         raise ValueError("confidence_level must be between 0.5 and 1")
 
-    truth_index = {
-        item.get("scenario_id"): item.get("relevant")
-        for item in ground_truth
-    }
     if not ground_truth:
         raise ValueError("ground_truth must contain at least one scenario")
     # Reuse strict validation for non-empty, unique IDs and boolean labels.
     for condition in ("A", "B", "C"):
         evaluate_findings(condition_predictions[condition], ground_truth)
 
+    truth_index = {item["scenario_id"]: item["relevant"] for item in ground_truth}
     scenario_ids = [item["scenario_id"] for item in ground_truth]
     truth = [truth_index[scenario_id] for scenario_id in scenario_ids]
     predictions: dict[str, list[bool]] = {}
