@@ -41,6 +41,25 @@ class CorrelationTests(unittest.TestCase):
     def test_rejects_negative_window(self):
         with self.assertRaises(ValueError): correlate_events([], window_seconds=-1)
 
+    def test_rejects_duplicate_event_record_ids(self):
+        records = [event("same", "2026-01-01T00:00:00Z"), event("same", "2026-01-01T00:01:00Z")]
+        with self.assertRaises(ValueError):
+            correlate_events(records)
+
+    def test_related_identity_can_link_group_change_events(self):
+        first = event("e1", "2026-01-01T00:00:00Z", sid="S-1-5-21-actor")
+        second = event("e2", "2026-01-01T00:01:00Z", sid="S-1-5-21-other")
+        second["related_identities"] = [{"account_sid": "S-1-5-21-actor"}]
+        result = correlate_events([first, second])
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["correlation_type"], "shared_identity")
+
+    def test_rejects_boolean_event_id(self):
+        record = event("e1", "2026-01-01T00:00:00Z")
+        record["event_id"] = True
+        self.assertTrue(any("event_id" in message for message in validate_event(record)))
+
+
 
 class EnrichmentTests(unittest.TestCase):
     def test_matches_sid_and_records_snapshot_limitations(self):
@@ -51,6 +70,21 @@ class EnrichmentTests(unittest.TestCase):
         self.assertEqual(result[0]["identity_references"][0]["match_method"], "sid")
         self.assertEqual(result[0]["directory_snapshot_id"], "snap-1")
         self.assertTrue(result[0]["limitations"])
+
+    def test_rejects_ambiguous_duplicate_sid(self):
+        identities = [
+            {"identity_id": "i1", "object_sid": "S-1-5-21-100"},
+            {"identity_id": "i2", "object_sid": "s-1-5-21-100"},
+        ]
+        with self.assertRaises(ValueError):
+            enrich_correlations([], [], identities, directory_snapshot_id="snap")
+
+    def test_enriches_related_identity_references(self):
+        records = [event("e1", "2026-01-01T00:00:00Z")]
+        records[0]["related_identities"] = [{"account_sid": "S-1-5-21-200"}]
+        identities = [{"identity_id": "i2", "object_sid": "S-1-5-21-200", "account_name": "bob"}]
+        result = enrich_correlations(records, [{"correlation_id": "c1", "event_record_ids": ["e1"]}], identities, directory_snapshot_id="snap")
+        self.assertEqual(result[0]["identity_references"][0]["identity_id"], "i2")
 
 
 class GraphTests(unittest.TestCase):
@@ -74,6 +108,9 @@ class GraphTests(unittest.TestCase):
     def test_respects_max_depth(self):
         result = find_membership_paths(self.identities, self.relationships, privileged_group_ids=["g2"], max_depth=1)
         self.assertEqual(result, [])
+    def test_rejects_duplicate_identity_ids(self):
+        with self.assertRaises(ValueError):
+            find_membership_paths(self.identities + [self.identities[0]], self.relationships, privileged_group_ids=["g2"])
 
 
 class MetricsTests(unittest.TestCase):
@@ -91,6 +128,8 @@ class MetricsTests(unittest.TestCase):
     def test_rejects_duplicate_scenario_ids(self):
         records=[{"scenario_id":"a","relevant":True},{"scenario_id":"a","relevant":False}]
         with self.assertRaises(ValueError): evaluate_findings(records, records)
+    def test_rejects_empty_evaluation(self):
+        with self.assertRaises(ValueError): evaluate_findings([], [])
 
 
 if __name__ == "__main__":
