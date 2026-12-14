@@ -62,7 +62,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "evaluate":
             result = evaluate_findings(read_jsonl(args.predictions), read_jsonl(args.ground_truth))
             with open(args.output, "w", encoding="utf-8") as handle:
-                json.dump(result, handle, indent=2); handle.write("\\n")
+                json.dump(result, handle, indent=2); handle.write("\n")
             print(f"F1={result['f1']:.3f}; precision={result['precision']:.3f}; recall={result['recall']:.3f}")
             return 0
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
