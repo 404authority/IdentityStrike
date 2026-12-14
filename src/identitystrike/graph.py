@@ -18,7 +18,14 @@ def find_membership_paths(
     """
     if max_depth < 1:
         raise ValueError("max_depth must be >= 1")
-    identity_by_id = {str(item["identity_id"]): item for item in identities if item.get("identity_id")}
+    identity_by_id: dict[str, dict[str, Any]] = {}
+    for item in identities:
+        identity_id = item.get("identity_id")
+        if not identity_id:
+            continue
+        if identity_id in identity_by_id:
+            raise ValueError(f"duplicate identity_id: {identity_id}")
+        identity_by_id[str(identity_id)] = item
     targets = set(privileged_group_ids)
     unknown = sorted(target for target in targets if target not in identity_by_id)
     if unknown:
