@@ -17,7 +17,8 @@
 - Paired, class-stratified bootstrap confidence intervals and pairwise A/B/C metric differences.
 - Experiment run manifests with SHA-256 artifact hashes, UTC timestamp, condition, software version, and privacy-conscious path handling.
 - Analyst worksheet and predeclared completeness-scoring rubric for A/B/C runs.
-- Synthetic fixtures, automated tests, CI workflow, evidence-handling and methodology documentation.
+- Synthetic fixtures and executable in-memory pipeline demonstration.
+- Automated unit/CLI tests, CI workflow, evidence-handling, statistical analysis, and methodology documentation.
 
 ## Not yet implemented or validated
 
