@@ -13,6 +13,8 @@
 - Read-only AD snapshot collector for users, groups, computers, and direct memberships.
 - Membership-chain traversal to researcher-designated group targets.
 - Binary evaluation metrics: confusion matrix, precision, recall, and F1.
+- Experiment run manifests with SHA-256 artifact hashes, UTC timestamp, condition, software version, and privacy-conscious path handling.
+- Analyst worksheet and predeclared completeness-scoring rubric for A/B/C runs.
 - Synthetic fixtures, automated tests, CI workflow, evidence-handling and methodology documentation.
 
 ## Not yet implemented or validated
@@ -27,3 +29,10 @@
 ## Evidence boundary
 
 Synthetic unit tests validate code behaviour, not detection effectiveness. The AD collector and Windows collector have not been run against the lab in this repository workflow. No empirical research conclusion or claim of improved detection is justified until the controlled experiment is executed and independently scored.
+
+
+## Newly added reproducibility controls
+
+The `record-run` command creates a manifest for explicitly supplied files. It records file basenames, sizes, and SHA-256 digests, but not file contents or absolute paths. The analyst worksheet provides a consistent per-scenario record and completeness rubric. These controls improve traceability; they do not prove artifact authenticity, enforce identical evidence across conditions, or establish ground truth.
+
+See [experiment run manifest](experiment-run-manifest.md) and [analyst worksheet](../experiments/analyst-worksheet-and-scoring.md).
