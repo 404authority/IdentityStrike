@@ -60,7 +60,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-A complete synthetic processing walkthrough is in [README-IMPLEMENTATION.md](README-IMPLEMENTATION.md).
+A complete synthetic processing walkthrough is in [README-IMPLEMENTATION.md](README-IMPLEMENTATION.md) and can be executed with `python examples\\synthetic_pipeline_demo.py`.
 
 ## Core command-line workflow
 
@@ -126,7 +126,7 @@ They are designed to be read-only. They have not yet been validated against the 
 
 ## Research status
 
-<badge color="success">Software foundation implemented</badge> <badge color="warning">Empirical validation pending</badge>
+**Software foundation:** Implemented  |  **Empirical validation:** Pending
 
 Automated tests currently pass on Python 3.10, 3.11, 3.12, and 3.13. The collectors still need to be exercised in the completed Windows Server / Windows 11 AD lab. The controlled A/B/C experiment must then be run and independently scored.
 
