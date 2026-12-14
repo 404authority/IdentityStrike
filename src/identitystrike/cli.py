@@ -10,6 +10,7 @@ from .graph import find_membership_paths
 from .metrics import evaluate_findings
 from .manifest import create_run_manifest, write_run_manifest
 from .io import read_jsonl, write_jsonl
+from .statistics import compare_conditions
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -31,6 +32,15 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate = sub.add_parser("evaluate", help="score binary predictions against independent ground truth")
     evaluate.add_argument("--predictions", required=True); evaluate.add_argument("--ground-truth", required=True)
     evaluate.add_argument("--output", required=True)
+    compare = sub.add_parser("compare", help="compare A/B/C predictions with paired bootstrap confidence intervals")
+    compare.add_argument("--ground-truth", required=True)
+    compare.add_argument("--condition-a", required=True)
+    compare.add_argument("--condition-b", required=True)
+    compare.add_argument("--condition-c", required=True)
+    compare.add_argument("--resamples", type=int, default=5000)
+    compare.add_argument("--seed", type=int, default=2026)
+    compare.add_argument("--confidence-level", type=float, default=0.95)
+    compare.add_argument("--output", required=True)
     manifest = sub.add_parser("record-run", help="write a privacy-conscious experiment provenance manifest")
     manifest.add_argument("--condition", choices=["A", "B", "C"], required=True)
     manifest.add_argument("--artifact", action="append", default=[], metavar="ROLE=PATH", help="artifact to hash; repeat for multiple files")
@@ -71,6 +81,20 @@ def main(argv: list[str] | None = None) -> int:
             with open(args.output, "w", encoding="utf-8") as handle:
                 json.dump(result, handle, indent=2); handle.write("\n")
             print(f"F1={result['f1']:.3f}; precision={result['precision']:.3f}; recall={result['recall']:.3f}")
+            return 0
+        if args.command == "compare":
+            result = compare_conditions(
+                read_jsonl(args.ground_truth),
+                {
+                    "A": read_jsonl(args.condition_a),
+                    "B": read_jsonl(args.condition_b),
+                    "C": read_jsonl(args.condition_c),
+                },
+                resamples=args.resamples, seed=args.seed, confidence_level=args.confidence_level,
+            )
+            with open(args.output, "w", encoding="utf-8", newline="\\n") as handle:
+                json.dump(result, handle, indent=2); handle.write("\\n")
+            print(f"Compared {result['sample_count']} scenarios across A/B/C using {result['resamples']} paired bootstrap resamples.")
             return 0
         if args.command == "record-run":
             result = create_run_manifest(condition=args.condition, artifacts=args.artifact,
