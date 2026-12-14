@@ -92,6 +92,39 @@ class CliTests(unittest.TestCase):
             self.assertEqual(result["sample_count"], 2)
             self.assertIn("A_vs_C", result["paired_differences"])
 
+    def test_enrich_and_membership_path_commands(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            events = root / "events.jsonl"
+            correlations = root / "correlations.jsonl"
+            identities = root / "identities.jsonl"
+            relationships = root / "relationships.jsonl"
+            enriched = root / "enriched.jsonl"
+            paths = root / "paths.jsonl"
+            events.write_text(json.dumps(make_event("e1", 0)) + "\\n", encoding="utf-8")
+            correlations.write_text('{"correlation_id":"c1","event_record_ids":["e1"]}\\n', encoding="utf-8")
+            identity_records = [
+                {"identity_id":"u1","object_sid":"S-1-5-21-100","account_name":"alice","domain":"LAB","object_type":"user","enabled":True},
+                {"identity_id":"g1","object_sid":"S-1-5-21-513","account_name":"LabGroup","domain":"LAB","object_type":"group","enabled":None},
+            ]
+            identities.write_text("".join(json.dumps(item) + "\\n" for item in identity_records), encoding="utf-8")
+            relationship = {"source_identity_id":"u1","relationship_type":"member_of","target_identity_id":"g1"}
+            relationships.write_text(json.dumps(relationship) + "\\n", encoding="utf-8")
+            self.assertEqual(main([
+                "enrich", "--events", str(events), "--correlations", str(correlations),
+                "--identities", str(identities), "--relationships", str(relationships),
+                "--snapshot-id", "snap-1", "--output", str(enriched),
+            ]), 0)
+            self.assertEqual(main([
+                "membership-paths", "--identities", str(identities),
+                "--relationships", str(relationships), "--target-group-id", "g1",
+                "--output", str(paths),
+            ]), 0)
+            enriched_record = json.loads(enriched.read_text(encoding="utf-8").splitlines()[0])
+            path_record = json.loads(paths.read_text(encoding="utf-8").splitlines()[0])
+            self.assertEqual(enriched_record["identity_references"][0]["identity_id"], "u1")
+            self.assertEqual(path_record["identity_path"], ["u1", "g1"])
+
     def test_invalid_jsonl_returns_error_code(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "broken.jsonl"
