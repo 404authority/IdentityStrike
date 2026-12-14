@@ -33,7 +33,7 @@ The same underlying scenario evidence, scenario identifiers, ground-truth labels
 
 ## Current implementation
 
-The `implementation-foundation` branch contains version **0.2.0** of the Python research prototype.
+The `implementation-foundation` branch contains version **0.3.0** of the Python research prototype.
 
 | Component | Current capability |
 |---|---|
