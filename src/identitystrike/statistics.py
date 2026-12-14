@@ -20,6 +20,10 @@ def _scores(predicted: list[bool], truth: list[bool]) -> dict[str, float]:
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     return {
+        "true_positive": tp,
+        "false_positive": fp,
+        "false_negative": fn,
+        "true_negative": tn,
         "accuracy": (tp + tn) / len(truth),
         "precision": precision,
         "recall": recall,
