@@ -22,7 +22,7 @@
 
 ## Not yet implemented or validated
 
-- Execution and verification of collectors in the IdentityStrike Windows Server/Windows 11 domain lab.
+- Execution and verification of collectors in the IdentityStrike Windows Server/Windows 11 domain lab; see the [lab deployment runbook](lab-deployment-and-audit-baseline.md).
 - Native EVTX parsing and comprehensive event-specific field mapping; the Windows collector currently applies only conservative common-field mappings and preserves raw EventData.
 - Effective-permission and ACL analysis, trusts, GPOs, delegation, sessions, and resource access modelling.
 - Full attack-path analysis; current graph output is membership-chain reachability only.
