@@ -4,6 +4,19 @@ from __future__ import annotations
 from typing import Any
 
 
+def _unique_index(identities: list[dict[str, Any]], field: str) -> dict[str, dict[str, Any]]:
+    index: dict[str, dict[str, Any]] = {}
+    for item in identities:
+        value = item.get(field)
+        if not value:
+            continue
+        key = str(value).casefold()
+        if key in index:
+            raise ValueError(f"duplicate {field} in directory snapshot: {value}")
+        index[key] = item
+    return index
+
+
 def enrich_correlations(
     events: list[dict[str, Any]],
     correlations: list[dict[str, Any]],
@@ -12,10 +25,13 @@ def enrich_correlations(
     *,
     directory_snapshot_id: str,
 ) -> list[dict[str, Any]]:
-    if not directory_snapshot_id.strip():
+    if not isinstance(directory_snapshot_id, str) or not directory_snapshot_id.strip():
         raise ValueError("directory_snapshot_id is required")
-    by_sid = {str(item["object_sid"]).casefold(): item for item in identities if item.get("object_sid")}
-    by_guid = {str(item["object_guid"]).casefold(): item for item in identities if item.get("object_guid")}
+    by_sid = _unique_index(identities, "object_sid")
+    by_guid = _unique_index(identities, "object_guid")
+    identity_ids = [item.get("identity_id") for item in identities if item.get("identity_id")]
+    if len(identity_ids) != len(set(identity_ids)):
+        raise ValueError("identity_id values must be unique within a directory snapshot")
     by_account: dict[str, list[dict[str, Any]]] = {}
     for item in identities:
         name = item.get("account_name")
@@ -23,7 +39,15 @@ def enrich_correlations(
             key = f"{str(item.get('domain') or '').casefold()}\\{str(name).casefold()}"
             by_account.setdefault(key, []).append(item)
 
-    event_by_id = {item["event_record_id"]: item for item in events}
+    event_by_id: dict[str, dict[str, Any]] = {}
+    for item in events:
+        event_id = item.get("event_record_id")
+        if not event_id:
+            raise ValueError("every event must have a non-empty event_record_id")
+        if event_id in event_by_id:
+            raise ValueError(f"duplicate event_record_id: {event_id}")
+        event_by_id[event_id] = item
+
     relationship_list = relationships or []
     output: list[dict[str, Any]] = []
     for correlation in correlations:
@@ -32,25 +56,28 @@ def enrich_correlations(
             event = event_by_id.get(event_id)
             if not event:
                 continue
-            for section in ("subject", "target"):
-                ref = event.get(section) or {}
+            references = [event.get("subject") or {}, event.get("target") or {}]
+            references.extend(event.get("related_identities") or [])
+            for ref in references:
                 sid = ref.get("account_sid")
                 if sid and str(sid).casefold() in by_sid:
                     item = by_sid[str(sid).casefold()]
-                    matched[item.get("identity_id", item.get("object_guid", str(sid)))] = (item, "sid")
-                    continue
-                guid = ref.get("object_guid")
-                if guid and str(guid).casefold() in by_guid:
-                    item = by_guid[str(guid).casefold()]
-                    matched[item.get("identity_id", item.get("object_guid", str(guid)))] = (item, "object_guid")
-                    continue
-                name = ref.get("account_name")
-                if name:
-                    key = f"{str(ref.get('domain') or '').casefold()}\\{str(name).casefold()}"
-                    candidates = by_account.get(key, [])
-                    if len(candidates) == 1:
+                    method = "sid"
+                else:
+                    guid = ref.get("object_guid")
+                    if guid and str(guid).casefold() in by_guid:
+                        item = by_guid[str(guid).casefold()]
+                        method = "object_guid"
+                    else:
+                        name = ref.get("account_name")
+                        key = f"{str(ref.get('domain') or '').casefold()}\\{str(name).casefold()}" if name else ""
+                        candidates = by_account.get(key, [])
+                        if len(candidates) != 1:
+                            continue
                         item = candidates[0]
-                        matched[item.get("identity_id", item.get("object_guid", key))] = (item, "domain_qualified_account_name")
+                        method = "domain_qualified_account_name"
+                identity_id = item.get("identity_id") or item.get("object_guid") or item.get("object_sid")
+                matched[str(identity_id)] = (item, method)
 
         identity_refs = []
         for identity_id, (item, method) in sorted(matched.items()):
