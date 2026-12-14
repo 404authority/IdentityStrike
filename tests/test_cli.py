@@ -43,7 +43,7 @@ class CliTests(unittest.TestCase):
             root = Path(directory)
             predictions = root / "predictions.jsonl"
             truth = root / "truth.jsonl"
-            output = root / "metrics.json"
+            output = root / "metrics" / "metrics.json"
             predictions.write_text('{"scenario_id":"s1","relevant":true}\n', encoding="utf-8")
             truth.write_text('{"scenario_id":"s1","relevant":true}\n', encoding="utf-8")
             self.assertEqual(main(["evaluate", "--predictions", str(predictions), "--ground-truth", str(truth), "--output", str(output)]), 0)
@@ -84,7 +84,7 @@ class CliTests(unittest.TestCase):
                     encoding="utf-8",
                 )
                 files[condition] = path
-            output = root / "comparison.json"
+            output = root / "results" / "comparison.json"
             self.assertEqual(main([
                 "compare", "--ground-truth", str(truth),
                 "--condition-a", str(files["a"]), "--condition-b", str(files["b"]),
