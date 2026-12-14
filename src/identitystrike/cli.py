@@ -27,7 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
     enrich.add_argument("--snapshot-id", required=True); enrich.add_argument("--output", required=True)
     paths = sub.add_parser("membership-paths", help="find membership chains to explicitly named groups")
     paths.add_argument("--identities", required=True); paths.add_argument("--relationships", required=True)
-    paths.add_argument("--privileged-group-id", action="append", required=True)
+    paths.add_argument("--target-group-id", action="append", dest="target_group_id", required=True)
     paths.add_argument("--max-depth", type=int, default=8); paths.add_argument("--output", required=True)
     evaluate = sub.add_parser("evaluate", help="score binary predictions against independent ground truth")
     evaluate.add_argument("--predictions", required=True); evaluate.add_argument("--ground-truth", required=True)
@@ -74,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
             write_jsonl(args.output, result); print(f"Wrote {len(result)} enrichment record(s)."); return 0
         if args.command == "membership-paths":
             result = find_membership_paths(read_jsonl(args.identities), read_jsonl(args.relationships),
-                privileged_group_ids=args.privileged_group_id, max_depth=args.max_depth)
+                target_group_ids=args.target_group_id, max_depth=args.max_depth)
             write_jsonl(args.output, result); print(f"Wrote {len(result)} membership path(s)."); return 0
         if args.command == "evaluate":
             result = evaluate_findings(read_jsonl(args.predictions), read_jsonl(args.ground_truth))
