@@ -1,6 +1,6 @@
 # IdentityStrike implementation quick start
 
-IdentityStrike 0.2.0 is a dependency-free Python research prototype on the `implementation-foundation` branch.
+IdentityStrike 0.3.0 is a dependency-free Python research prototype on the `implementation-foundation` branch.
 
 ## Requirements
 
@@ -17,6 +17,8 @@ python -m pip install -e .
 ```
 
 ## Rehearse the processing pipeline with synthetic records
+
+Run the complete in-memory example with `python examples\\synthetic_pipeline_demo.py`; see [examples/README.md](examples/README.md).
 
 These examples are invented fixtures, not evidence from a Windows system or research results.
 
