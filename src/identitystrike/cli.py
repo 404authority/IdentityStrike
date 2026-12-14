@@ -8,6 +8,7 @@ from .enrichment import enrich_correlations
 from .events import normalise_event, validate_event
 from .graph import find_membership_paths
 from .metrics import evaluate_findings
+from .manifest import create_run_manifest, write_run_manifest
 from .io import read_jsonl, write_jsonl
 
 
@@ -30,6 +31,12 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate = sub.add_parser("evaluate", help="score binary predictions against independent ground truth")
     evaluate.add_argument("--predictions", required=True); evaluate.add_argument("--ground-truth", required=True)
     evaluate.add_argument("--output", required=True)
+    manifest = sub.add_parser("record-run", help="write a privacy-conscious experiment provenance manifest")
+    manifest.add_argument("--condition", choices=["A", "B", "C"], required=True)
+    manifest.add_argument("--artifact", action="append", default=[], metavar="ROLE=PATH", help="artifact to hash; repeat for multiple files")
+    manifest.add_argument("--parameter", action="append", default=[], metavar="KEY=VALUE", help="record a run parameter; repeat as needed")
+    manifest.add_argument("--notes", default="")
+    manifest.add_argument("--output", required=True)
     return parser
 
 
@@ -64,6 +71,12 @@ def main(argv: list[str] | None = None) -> int:
             with open(args.output, "w", encoding="utf-8") as handle:
                 json.dump(result, handle, indent=2); handle.write("\n")
             print(f"F1={result['f1']:.3f}; precision={result['precision']:.3f}; recall={result['recall']:.3f}")
+            return 0
+        if args.command == "record-run":
+            result = create_run_manifest(condition=args.condition, artifacts=args.artifact,
+                parameters=args.parameter, notes=args.notes)
+            write_run_manifest(args.output, result)
+            print(f"Wrote run manifest {result['run_id']} for condition {args.condition}.")
             return 0
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr); return 2
