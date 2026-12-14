@@ -92,8 +92,8 @@ def main(argv: list[str] | None = None) -> int:
                 },
                 resamples=args.resamples, seed=args.seed, confidence_level=args.confidence_level,
             )
-            with open(args.output, "w", encoding="utf-8", newline="\\n") as handle:
-                json.dump(result, handle, indent=2); handle.write("\\n")
+            with open(args.output, "w", encoding="utf-8", newline="\n") as handle:
+                json.dump(result, handle, indent=2); handle.write("\n")
             print(f"Compared {result['sample_count']} scenarios across A/B/C using {result['resamples']} paired bootstrap resamples.")
             return 0
         if args.command == "record-run":
