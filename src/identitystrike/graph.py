@@ -8,7 +8,7 @@ def find_membership_paths(
     identities: list[dict[str, Any]],
     relationships: list[dict[str, Any]],
     *,
-    privileged_group_ids: list[str],
+    target_group_ids: list[str],
     max_depth: int = 8,
 ) -> list[dict[str, Any]]:
     """Find directed member_of paths from non-group identities to explicitly supplied groups.
@@ -28,7 +28,7 @@ def find_membership_paths(
         if identity_id in identity_by_id:
             raise ValueError(f"duplicate identity_id: {identity_id}")
         identity_by_id[str(identity_id)] = item
-    targets = set(privileged_group_ids)
+    targets = set(target_group_ids)
     unknown = sorted(target for target in targets if target not in identity_by_id)
     if unknown:
         raise ValueError("unknown privileged group identity_id(s): " + ", ".join(unknown))
