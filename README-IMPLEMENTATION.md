@@ -40,7 +40,15 @@ identitystrike correlate build\events-normalised.jsonl --window-seconds 300 --ou
 identitystrike enrich --events build\events-normalised.jsonl --correlations build\correlations.jsonl --identities data\examples\identities.jsonl --relationships data\examples\relationships.jsonl --snapshot-id synthetic-snapshot-001 --output build\enrichments.jsonl
 ```
 
-### 4. Score a condition against independent ground truth
+### 4. Inspect a selected membership chain
+
+The sample relationship connects the synthetic Alice identity to the synthetic Domain Users group. This is a fixture demonstration, not a privileged-access claim.
+
+```powershell
+identitystrike membership-paths --identities data\examples\identities.jsonl --relationships data\examples\relationships.jsonl --target-group-id group-domain-users --max-depth 4 --output build\membership-paths.jsonl
+```
+
+### 5. Score a condition against independent ground truth
 
 The prediction and ground-truth files must contain the same unique scenario IDs and boolean `relevant` labels.
 
@@ -48,7 +56,7 @@ The prediction and ground-truth files must contain the same unique scenario IDs 
 identitystrike evaluate --predictions results\condition-c.jsonl --ground-truth private-evidence\ground-truth.jsonl --output results\condition-c-metrics.json
 ```
 
-### 5. Compare Conditions A, B, and C
+### 6. Compare Conditions A, B, and C
 
 ```powershell
 identitystrike compare --ground-truth private-evidence\ground-truth.jsonl --condition-a results\condition-a.jsonl --condition-b results\condition-b.jsonl --condition-c results\condition-c.jsonl --resamples 5000 --seed 2026 --output private-evidence\comparison.json
@@ -56,7 +64,7 @@ identitystrike compare --ground-truth private-evidence\ground-truth.jsonl --cond
 
 This produces condition metrics and paired class-stratified bootstrap confidence intervals for A vs B, A vs C, and B vs C. These are descriptive uncertainty intervals, not p-values or proof of equivalence. See [statistical comparison protocol](research/09-statistical-comparison-protocol.md).
 
-### 6. Record provenance for an experiment run
+### 7. Record provenance for an experiment run
 
 ```powershell
 identitystrike record-run --condition C --artifact event_input=build\events-normalised.jsonl --artifact enrichments=build\enrichments.jsonl --parameter window_seconds=300 --output private-evidence\run-manifest.json
