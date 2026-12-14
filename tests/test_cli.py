@@ -101,15 +101,15 @@ class CliTests(unittest.TestCase):
             relationships = root / "relationships.jsonl"
             enriched = root / "enriched.jsonl"
             paths = root / "paths.jsonl"
-            events.write_text(json.dumps(make_event("e1", 0)) + "\\n", encoding="utf-8")
-            correlations.write_text('{"correlation_id":"c1","event_record_ids":["e1"]}\\n', encoding="utf-8")
+            events.write_text(json.dumps(make_event("e1", 0)) + "\n", encoding="utf-8")
+            correlations.write_text('{"correlation_id":"c1","event_record_ids":["e1"]}\n', encoding="utf-8")
             identity_records = [
                 {"identity_id":"u1","object_sid":"S-1-5-21-100","account_name":"alice","domain":"LAB","object_type":"user","enabled":True},
                 {"identity_id":"g1","object_sid":"S-1-5-21-513","account_name":"LabGroup","domain":"LAB","object_type":"group","enabled":None},
             ]
-            identities.write_text("".join(json.dumps(item) + "\\n" for item in identity_records), encoding="utf-8")
+            identities.write_text("".join(json.dumps(item) + "\n" for item in identity_records), encoding="utf-8")
             relationship = {"source_identity_id":"u1","relationship_type":"member_of","target_identity_id":"g1"}
-            relationships.write_text(json.dumps(relationship) + "\\n", encoding="utf-8")
+            relationships.write_text(json.dumps(relationship) + "\n", encoding="utf-8")
             self.assertEqual(main([
                 "enrich", "--events", str(events), "--correlations", str(correlations),
                 "--identities", str(identities), "--relationships", str(relationships),
