@@ -31,10 +31,10 @@ def find_membership_paths(
     targets = set(target_group_ids)
     unknown = sorted(target for target in targets if target not in identity_by_id)
     if unknown:
-        raise ValueError("unknown privileged group identity_id(s): " + ", ".join(unknown))
+        raise ValueError("unknown target group identity_id(s): " + ", ".join(unknown))
     for target in targets:
         if identity_by_id[target].get("object_type") != "group":
-            raise ValueError(f"privileged target {target} is not typed as a group")
+            raise ValueError(f"target {target} is not typed as a group")
 
     adjacency: dict[str, list[str]] = defaultdict(list)
     for relation in relationships:
