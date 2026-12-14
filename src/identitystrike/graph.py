@@ -23,11 +23,13 @@ def find_membership_paths(
         identity_id = item.get("identity_id")
         if not identity_id:
             continue
-        if not isinstance(identity_id, str):
+        if not isinstance(identity_id, str) or not identity_id.strip():
             raise ValueError("identity_id values must be strings")
         if identity_id in identity_by_id:
             raise ValueError(f"duplicate identity_id: {identity_id}")
         identity_by_id[str(identity_id)] = item
+    if any(not isinstance(target, str) or not target.strip() for target in target_group_ids):
+        raise ValueError("target_group_ids must contain non-empty strings")
     targets = set(target_group_ids)
     unknown = sorted(target for target in targets if target not in identity_by_id)
     if unknown:
@@ -38,11 +40,17 @@ def find_membership_paths(
 
     adjacency: dict[str, list[str]] = defaultdict(list)
     for relation in relationships:
+        if not isinstance(relation, dict):
+            raise ValueError("each relationship must be an object")
         if relation.get("relationship_type") != "member_of":
             continue
         source, target = relation.get("source_identity_id"), relation.get("target_identity_id")
+        if source is None or target is None:
+            continue
+        if not isinstance(source, str) or not isinstance(target, str):
+            raise ValueError("membership relationship endpoints must be strings")
         if source in identity_by_id and target in identity_by_id:
-            adjacency[str(source)].append(str(target))
+            adjacency[source].append(target)
 
     results: list[dict[str, Any]] = []
     for start, identity in sorted(identity_by_id.items()):
