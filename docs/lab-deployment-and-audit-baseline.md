@@ -117,7 +117,7 @@ These accounts and the group are synthetic research objects. The test group is n
 4. Join the domain from an elevated PowerShell session:
 
 ```powershell
-Add-Computer -DomainName "lab.example" -Credential (Get-Credential "LAB\Administrator") -Restart
+Add-Computer -DomainName "lab.example" -Credential (Get-Credential -UserName "LAB\Administrator" -Message "Enter the lab domain administrator password") -Restart
 ```
 
 After restart, sign in using a synthetic domain account. Verify domain discovery:
