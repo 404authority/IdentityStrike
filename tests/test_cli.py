@@ -60,6 +60,38 @@ class CliTests(unittest.TestCase):
             self.assertEqual(manifest["condition"], "A")
             self.assertEqual(manifest["artifacts"][0]["filename"], "input.jsonl")
 
+    def test_compare_command_writes_paired_analysis(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            truth = root / "truth.jsonl"
+            truth.write_text(
+                '{"scenario_id":"s1","relevant":true}\\n{"scenario_id":"s2","relevant":false}\\n',
+                encoding="utf-8",
+            )
+            files = {}
+            for condition, values in {
+                "a": [True, True], "b": [True, False], "c": [True, False],
+            }.items():
+                path = root / f"{condition}.jsonl"
+                path.write_text(
+                    "".join(
+                        json.dumps({"scenario_id": f"s{i+1}", "relevant": value}) + "\\n"
+                        for i, value in enumerate(values)
+                    ),
+                    encoding="utf-8",
+                )
+                files[condition] = path
+            output = root / "comparison.json"
+            self.assertEqual(main([
+                "compare", "--ground-truth", str(truth),
+                "--condition-a", str(files["a"]), "--condition-b", str(files["b"]),
+                "--condition-c", str(files["c"]), "--resamples", "200",
+                "--output", str(output),
+            ]), 0)
+            result = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual(result["sample_count"], 2)
+            self.assertIn("A_vs_C", result["paired_differences"])
+
     def test_invalid_jsonl_returns_error_code(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "broken.jsonl"
