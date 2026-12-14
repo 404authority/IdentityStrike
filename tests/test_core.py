@@ -1,0 +1,77 @@
+from __future__ import annotations
+
+import unittest
+
+from identitystrike.correlation import correlate_events
+from identitystrike.enrichment import enrich_correlations
+from identitystrike.events import normalise_event, validate_event
+
+
+def event(event_id: str, timestamp: str, sid: str = "S-1-5-21-100") -> dict:
+    return {
+        "event_record_id": event_id,
+        "event_source": "windows_security",
+        "event_id": 4624,
+        "timestamp_utc": timestamp,
+        "computer_name": "WKS01",
+        "subject": {"account_name": "alice", "account_sid": sid, "domain": "LAB"},
+        "target": {},
+        "activity": {"category": "authentication", "action": "logon_success"},
+        "source_record": {"channel": "Security", "record_id": event_id},
+    }
+
+
+class EventTests(unittest.TestCase):
+    def test_normalises_offset_to_utc_without_mutating_input(self):
+        original = event("e1", "2026-01-01T01:00:00+01:00")
+        result = normalise_event(original)
+        self.assertEqual(result["timestamp_utc"], "2026-01-01T00:00:00Z")
+        self.assertEqual(original["timestamp_utc"], "2026-01-01T01:00:00+01:00")
+
+    def test_rejects_timezone_naive_timestamp(self):
+        item = event("e1", "2026-01-01T00:00:00")
+        self.assertTrue(any("timezone" in error for error in validate_event(item)))
+
+    def test_rejects_missing_required_fields(self):
+        self.assertTrue(validate_event({"event_record_id": "e1"}))
+
+
+class CorrelationTests(unittest.TestCase):
+    def test_correlates_shared_sid_within_window(self):
+        result = correlate_events([
+            event("e1", "2026-01-01T00:00:00Z"),
+            event("e2", "2026-01-01T00:02:00Z"),
+        ], window_seconds=180)
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["event_record_ids"], ["e1", "e2"])
+        self.assertIn("sid", result[0]["matching_fields"])
+
+    def test_does_not_correlate_outside_window(self):
+        result = correlate_events([
+            event("e1", "2026-01-01T00:00:00Z"),
+            event("e2", "2026-01-01T00:10:00Z"),
+        ], window_seconds=60)
+        self.assertEqual(result, [])
+
+    def test_rejects_negative_window(self):
+        with self.assertRaises(ValueError):
+            correlate_events([], window_seconds=-1)
+
+
+class EnrichmentTests(unittest.TestCase):
+    def test_matches_sid_and_records_snapshot_limitations(self):
+        events = [event("e1", "2026-01-01T00:00:00Z")]
+        correlations = [{"correlation_id": "c1", "event_record_ids": ["e1"]}]
+        identities = [{
+            "identity_id": "i1", "object_sid": "S-1-5-21-100",
+            "object_guid": "guid-1", "account_name": "alice",
+            "object_type": "user", "enabled": True,
+        }]
+        result = enrich_correlations(events, correlations, identities, directory_snapshot_id="snap-1")
+        self.assertEqual(result[0]["identity_references"][0]["match_method"], "sid")
+        self.assertEqual(result[0]["directory_snapshot_id"], "snap-1")
+        self.assertTrue(result[0]["limitations"])
+
+
+if __name__ == "__main__":
+    unittest.main()
