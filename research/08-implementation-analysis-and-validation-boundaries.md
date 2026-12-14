@@ -1,7 +1,7 @@
 # Implementation analysis and validation boundaries
 
 **Project:** IdentityStrike  
-**Implementation version:** 0.2.0  
+**Implementation version:** 0.3.0  
 **Analysis type:** Software and research-design review  
 **Evidence basis:** Repository implementation, synthetic fixtures, unit tests, and GitHub Actions results. No live Active Directory experiment is represented in this analysis.
 
@@ -20,7 +20,8 @@ The implementation is suitable for the next stage of laboratory integration and 
 | Correlation | Shared-identity-key, time-bounded grouping | Indicates association, not causation or maliciousness |
 | Identity enrichment | SID-first, GUID-second, unique domain-qualified account-name matching | Adds snapshot context and records match provenance/limitations |
 | Membership analysis | Directed traversal of direct `member_of` relationships | Reports membership-chain reachability to explicitly named group targets |
-| Evaluation | Strict scenario-ID matching and binary confusion-matrix metrics | Calculates precision, recall, F1, and TP/FP/FN/TN |
+| Evaluation | Strict scenario-ID matching and binary confusion-matrix metrics | Calculates accuracy, precision, recall, F1, and TP/FP/FN/TN |
+| Statistical comparison | Paired class-stratified bootstrap | Provides descriptive condition-level intervals and paired metric differences, not significance tests |
 | Provenance | Run manifest with file sizes and SHA-256 hashes | Supports later integrity checking; does not prove collection authenticity |
 
 The design uses JSONL to keep event and identity records inspectable and stream-friendly. Core processing has no third-party runtime dependencies. Windows collection scripts are kept separate from the cross-platform Python processing layer.
@@ -51,9 +52,9 @@ The current evaluation function expects one binary prediction per scenario. It t
 ### Technical coverage
 
 - The graph models direct group membership only. It does not compute effective permissions or model ACL abuse paths, trusts, GPO effects, delegation, active sessions, local group membership, or access to specific resources.
-- Native EVTX parsing and comprehensive event-specific field mapping are not implemented.
+- Native EVTX parsing and comprehensive event-specific field mapping are not implemented; the Windows collector maps only selected common identity fields and preserves named EventData.
 - The Windows event and AD snapshot collectors have not yet been validated in a functioning IdentityStrike domain lab.
-- The evaluation code assumes binary scenario-level labels and does not provide confidence intervals, paired statistical tests, or power analysis.
+- The evaluation code assumes binary scenario-level labels. Bootstrap intervals are descriptive only; confirmatory paired tests and power analysis are not implemented.
 - The current framework does not automate scenario execution, analyst blinding, timing, or condition-specific evidence packaging.
 
 ### Research validity
@@ -70,7 +71,7 @@ These limitations should be carried into the final report, not treated as footno
 
 ## 6. Verification performed
 
-The GitHub Actions workflow completed successfully for the latest implementation commit on all four configured Python versions: 3.10, 3.11, 3.12, and 3.13. Unit tests cover event normalisation and validation, correlation windows, identity enrichment, membership-chain traversal, binary metrics, and run-manifest generation.
+The GitHub Actions workflow completed successfully for the latest implementation commit on all four configured Python versions: 3.10, 3.11, 3.12, and 3.13. Unit and CLI integration tests cover event normalisation and validation, correlation windows, related identity references, identity enrichment, membership-chain traversal, binary metrics, paired bootstrap comparisons, and run-manifest generation.
 
 This establishes that the tested software paths execute under the supported Python versions. It does not validate PowerShell collector behaviour on the user's Windows lab, correctness against every Windows event schema, or the research hypothesis.
 
@@ -80,8 +81,8 @@ The following conclusions are supported by the current repository evidence:
 
 - A reproducible software foundation for processing structured Windows security-event records and AD snapshot data has been implemented.
 - The code can add documented directory-snapshot context to event correlations and can identify explicitly configured group-membership chains.
-- The framework includes basic scenario-level binary evaluation and artifact-integrity manifest generation.
-- The implementation has passed its automated test matrix on Python 3.10–3.13.
+- The framework includes scenario-level binary evaluation, paired bootstrap uncertainty summaries, and artifact-integrity manifest generation.
+- The implementation test matrix status is tracked by the latest GitHub Actions run linked from the repository. A green matrix verifies the Python paths only; it does not validate PowerShell collection in the target lab.
 
 The following conclusion is **not** supported yet:
 
