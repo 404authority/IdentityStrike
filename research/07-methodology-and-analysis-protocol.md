@@ -40,3 +40,10 @@ Report per-scenario results as well as aggregates. Include denominators and do n
 ## Reproducibility and privacy
 
 Assign each run a unique ID. Preserve the scenario definition, collector versions, command parameters, timestamps, raw evidence, derived outputs, and SHA-256 hashes in the restricted evidence store. Public repository fixtures must remain synthetic. Do not publish live directory exports, real SIDs, account names, hostnames, or client evidence.
+
+
+## Statistical analysis implementation
+
+The repository includes an optional paired, class-stratified bootstrap comparison for Conditions A, B, and C. It requires the same unique scenario IDs in each condition and the independently prepared ground-truth file. It reports accuracy, precision, recall, F1, and paired percentile intervals for condition differences. This is a descriptive uncertainty procedure, not a p-value or proof of equivalence. See [the statistical comparison protocol](09-statistical-comparison-protocol.md) and [evaluation input format](../docs/evaluation-input-format.md).
+
+No empirical values are reported until the controlled laboratory scenarios have been executed and independently scored.
