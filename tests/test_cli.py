@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import contextlib
+import io
 import json
+import runpy
 import tempfile
 import unittest
 from pathlib import Path
@@ -124,6 +127,18 @@ class CliTests(unittest.TestCase):
             path_record = json.loads(paths.read_text(encoding="utf-8").splitlines()[0])
             self.assertEqual(enriched_record["identity_references"][0]["identity_id"], "u1")
             self.assertEqual(path_record["identity_path"], ["u1", "g1"])
+
+    def test_synthetic_pipeline_demo_runs_without_writing_evidence(self):
+        root = Path(__file__).resolve().parents[1]
+        demo = runpy.run_path(str(root / "examples" / "synthetic_pipeline_demo.py"))
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            demo["main"]()
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["event_records_loaded"], 3)
+        self.assertEqual(result["correlations_created"], 1)
+        self.assertEqual(result["enrichment_records_created"], 1)
+        self.assertEqual(len(result["membership_chains_to_selected_group"]), 1)
 
     def test_invalid_jsonl_returns_error_code(self):
         with tempfile.TemporaryDirectory() as directory:
