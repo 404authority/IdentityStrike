@@ -18,7 +18,7 @@ python -m pip install -e .
 
 ## Rehearse the processing pipeline with synthetic records
 
-Run the complete in-memory example with `python examples\\synthetic_pipeline_demo.py`; see [examples/README.md](examples/README.md).
+Run the complete in-memory example with `python examples/synthetic_pipeline_demo.py`; see [examples/README.md](examples/README.md).
 
 These examples are invented fixtures, not evidence from a Windows system or research results.
 
