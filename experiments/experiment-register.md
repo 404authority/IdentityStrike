@@ -57,7 +57,7 @@ Security events are correlated using documented attributes such as:
 
 ### Condition C — Identity-enriched
 
-The correlated evidence from Condition B is supplemented with relevant Active Directory identity relationships and calculated attack-path context.
+The correlated evidence from Condition B is supplemented with relevant Active Directory identity relationships and membership-chain context. The current prototype does not calculate effective permissions or full attack paths.
 
 ### Comparison requirements
 
