@@ -154,6 +154,18 @@ The `documentation/` directory contains technical reference material, including 
 
 The `experiments/` directory contains the experiment register and scenario designs. Experimental evidence and findings will be added as the laboratory work progresses.
 
+## Software implementation
+
+An initial Python processing prototype is being developed on the
+[`implementation-foundation` branch](https://github.com/404authority/IdentityStrike/tree/implementation-foundation).
+It provides event validation, UTC normalisation, explainable event correlation,
+and directory-snapshot enrichment, with synthetic example records and unit tests.
+
+See [README-IMPLEMENTATION.md](README-IMPLEMENTATION.md) and
+[implementation status](docs/implementation-status.md) for setup instructions
+and a precise statement of what has and has not been implemented. The prototype
+does not yet collect native Windows logs or query Active Directory directly.
+
 ## Author
 
 **404authority**
