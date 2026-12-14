@@ -9,7 +9,7 @@ from .events import normalise_event, validate_event
 from .graph import find_membership_paths
 from .metrics import evaluate_findings
 from .manifest import create_run_manifest, write_run_manifest
-from .io import read_jsonl, write_jsonl
+from .io import read_jsonl, write_json, write_jsonl
 from .statistics import compare_conditions
 
 
