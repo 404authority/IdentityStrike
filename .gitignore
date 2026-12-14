@@ -1,45 +1,29 @@
-
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
 venv/
-.pytest_cache/
+build/
+dist/
+*.egg-info/
 
-# Environment files and secrets
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.pfx
-*.p12
-
-# Windows system files
-Thumbs.db
-Desktop.ini
-$RECYCLE.BIN/
-
-# Virtual machines and disk images
-*.vdi
-*.vmdk
-*.vhd
-*.vhdx
-*.ova
-*.ovf
-*.iso
-*.sav
-*.vbox-prev
-
-# Editors
-.vscode/
-.idea/
-
-# Logs and generated outputs
-*.log
-
-# Raw event logs and network captures
+# Private evidence and local outputs
+evidence/
+private-evidence/
+raw-logs/
 *.evtx
 *.etl
-*.pcap
-*.pcapng
+*.pfx
+*.p12
+*.key
+*.pem
+*.csv
+*.jsonl
+!data/examples/*.jsonl
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
