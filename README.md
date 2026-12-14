@@ -209,3 +209,19 @@ Install the project in a Python 3.10+ environment with `python -m pip install -e
 ### Important research boundary
 
 Membership chains are not full AD attack paths. The prototype does not model effective permissions, ACLs, trusts, GPOs, delegation, sessions, or resource access. Event correlation is an association, not proof of causality or maliciousness. The research remains in progress until the collectors are validated in the isolated lab and Conditions A, B, and C are evaluated against the same independently recorded ground truth.
+
+
+### Experiment provenance
+
+Create a run manifest after preparing the files used in an experiment:
+
+```powershell
+identitystrike record-run --condition B `
+  --artifact event_input=derived\events-normalised.jsonl `
+  --artifact correlations=derived\correlations.jsonl `
+  --parameter window_seconds=300 `
+  --notes "Synthetic workflow rehearsal" `
+  --output private-evidence\run-manifest.json
+```
+
+The manifest records UTC creation time, a unique run ID, condition, software version, caller-supplied parameters, file basenames, sizes, and SHA-256 hashes. It deliberately omits absolute paths and file contents. Review even metadata before sharing it. See [the manifest guide](docs/experiment-run-manifest.md) and [analyst worksheet](experiments/analyst-worksheet-and-scoring.md).
