@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "identitystrike"
+version = "0.3.0"
+description = "Reproducible research tooling for Active Directory identity-context investigation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Research prototype; see repository documentation" }
+authors = [{ name = "404authority" }]
+dependencies = []
+
+[project.scripts]
+identitystrike = "identitystrike.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

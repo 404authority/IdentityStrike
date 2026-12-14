@@ -69,6 +69,7 @@ The following is the proposed initial record:
     "account_sid": null,
     "domain": "LAB"
   },
+  "related_identities": [],
   "activity": {
     "category": "authentication",
     "action": "logon_success"
@@ -91,7 +92,7 @@ The following is the proposed initial record:
 
 Fields that cannot be established should be represented as `null` or recorded as unavailable. They must not be invented.
 
-The subject and target fields must follow the semantics of the original event. Not every Windows event contains both.
+The subject and target fields must follow the semantics of the original event. Not every Windows event contains both. Additional named identities belong in `related_identities`; do not force a group member or other secondary principal into the actor or target fields. The current Windows collector maps common `Subject*`, `Target*`, and `Member*` fields conservatively and retains the original named EventData. See [Windows event collection](../docs/windows-event-collection.md).
 
 ### 3.1 Field Descriptions
 
@@ -107,6 +108,7 @@ The subject and target fields must follow the semantics of the original event. N
 | `computer_id` | Stable host identifier, if available |
 | `subject` | Identity performing or initiating an activity, when defined by the event |
 | `target` | Identity or resource acted upon, when defined by the event |
+| `related_identities` | Additional identities explicitly named by the source event, such as a group member being added or removed |
 | `activity` | Normalised description of the recorded activity |
 | `source_record` | Information linking the record to its original evidence |
 | `normalisation` | Information about the processing that produced the record |

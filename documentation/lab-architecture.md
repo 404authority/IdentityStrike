@@ -260,8 +260,8 @@ Each stage must be validated before proceeding to the next.
 
 This document describes the proposed laboratory design.
 
-No Windows Server or Windows workstation installation is claimed to have been completed.
+The Windows 11 Enterprise evaluation guest has been installed. The Windows Server 2022 domain-controller VM is not yet operational; its installation was deferred after the virtual disk partition issue. The domain has not been promoted or validated.
 
-The network configuration, addressing plan, domain configuration, and final resource allocations remain pending implementation.
+The network configuration, addressing plan, domain configuration, and final resource allocations remain pending implementation. See [lab deployment and audit baseline](../docs/lab-deployment-and-audit-baseline.md) for the implementation runbook.
 
 The final configuration will be recorded after implementation and validation.
