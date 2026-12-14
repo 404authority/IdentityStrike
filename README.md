@@ -96,6 +96,7 @@ The comparison reports descriptive paired bootstrap intervals. It does not calcu
 IdentityStrike/
 ├── src/identitystrike/       # Python processing and analysis package
 ├── tests/                    # Unit and CLI integration tests
+├── examples/                 # Synthetic in-memory pipeline walkthrough
 ├── scripts/                  # Read-only Windows collection scripts
 ├── data/examples/             # Synthetic JSONL fixtures only
 ├── documentation/             # Event schema, lab architecture, event catalog
