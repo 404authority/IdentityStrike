@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any
 
+from .events import normalise_event
+
 
 def _unique_index(identities: list[dict[str, Any]], field: str) -> dict[str, dict[str, Any]]:
     index: dict[str, dict[str, Any]] = {}
@@ -40,7 +42,7 @@ def enrich_correlations(
             by_account.setdefault(key, []).append(item)
 
     event_by_id: dict[str, dict[str, Any]] = {}
-    for item in events:
+    for item in (normalise_event(record) for record in events):
         event_id = item.get("event_record_id")
         if not event_id:
             raise ValueError("every event must have a non-empty event_record_id")
