@@ -60,7 +60,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-A complete synthetic processing walkthrough is in [README-IMPLEMENTATION.md](README-IMPLEMENTATION.md) and can be executed with `python examples\\synthetic_pipeline_demo.py`.
+A complete synthetic processing walkthrough is in [README-IMPLEMENTATION.md](README-IMPLEMENTATION.md) and can be executed with `python examples/synthetic_pipeline_demo.py`.
 
 ## Core command-line workflow
 
