@@ -86,7 +86,7 @@ The AD snapshot collector requires the ActiveDirectory PowerShell module and aut
 .\scripts\Export-ADSnapshot.ps1 -OutputDirectory .\private-evidence\ad-snapshot
 ```
 
-Both outputs contain sensitive identity or host metadata. Store them in encrypted private evidence storage and never commit raw exports. Read [Windows event collection](docs/windows-event-collection.md), [AD snapshot collection](docs/active-directory-snapshot-collection.md), and [data handling](docs/data-handling-and-evidence.md) before collecting.
+Both outputs contain sensitive identity or host metadata. Store them in encrypted private evidence storage and never commit raw exports. Read the [lab deployment runbook](docs/lab-deployment-and-audit-baseline.md), [Windows event collection](docs/windows-event-collection.md), [AD snapshot collection](docs/active-directory-snapshot-collection.md), and [data handling](docs/data-handling-and-evidence.md) before collecting.
 
 ## Run automated tests
 
