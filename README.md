@@ -175,3 +175,37 @@ Independent cybersecurity research focused on identity security, security monito
 ---
 
 *IdentityStrike is an independent experimental cybersecurity research project. All third-party tools, platforms, and technologies referenced retain their respective ownership and licensing.*
+
+
+## Implementation prototype
+
+The `implementation-foundation` branch contains a Python processing prototype and read-only Windows collectors. See [implementation status](docs/implementation-status.md) for what is implemented and what remains unvalidated.
+
+### Current processing workflow
+
+1. Validate and normalise event JSONL:
+   ```powershell
+   identitystrike validate-events data\examples\events.jsonl --output derived\events-normalised.jsonl
+   ```
+2. Correlate events by explicit shared identity keys within a bounded time window:
+   ```powershell
+   identitystrike correlate derived\events-normalised.jsonl --window-seconds 300 --output derived\correlations.jsonl
+   ```
+3. Enrich correlations with a directory snapshot:
+   ```powershell
+   identitystrike enrich --events derived\events-normalised.jsonl --correlations derived\correlations.jsonl --identities evidence\identities.jsonl --relationships evidence\relationships.jsonl --snapshot-id <snapshot-id> --output derived\enriched.jsonl
+   ```
+4. Optionally inspect membership chains to explicitly designated group targets:
+   ```powershell
+   identitystrike membership-paths --identities evidence\identities.jsonl --relationships evidence\relationships.jsonl --privileged-group-id <group-identity-id> --output derived\membership-paths.jsonl
+   ```
+5. Score predictions against independent ground truth:
+   ```powershell
+   identitystrike evaluate --predictions results\condition-c.jsonl --ground-truth experiment\ground-truth.jsonl --output results\condition-c-metrics.json
+   ```
+
+Install the project in a Python 3.10+ environment with `python -m pip install -e .`. Run tests with `python -m unittest discover -s tests -v`.
+
+### Important research boundary
+
+Membership chains are not full AD attack paths. The prototype does not model effective permissions, ACLs, trusts, GPOs, delegation, sessions, or resource access. Event correlation is an association, not proof of causality or maliciousness. The research remains in progress until the collectors are validated in the isolated lab and Conditions A, B, and C are evaluated against the same independently recorded ground truth.
