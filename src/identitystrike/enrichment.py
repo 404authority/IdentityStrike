@@ -32,6 +32,8 @@ def enrich_correlations(
     by_sid = _unique_index(identities, "object_sid")
     by_guid = _unique_index(identities, "object_guid")
     identity_ids = [item.get("identity_id") for item in identities if item.get("identity_id")]
+    if any(not isinstance(identity_id, str) or not identity_id.strip() for identity_id in identity_ids):
+        raise ValueError("identity_id values must be non-empty strings")
     if len(identity_ids) != len(set(identity_ids)):
         raise ValueError("identity_id values must be unique within a directory snapshot")
     by_account: dict[str, list[dict[str, Any]]] = {}
@@ -62,22 +64,27 @@ def enrich_correlations(
             references.extend(event.get("related_identities") or [])
             for ref in references:
                 sid = ref.get("account_sid")
-                if sid and str(sid).casefold() in by_sid:
-                    item = by_sid[str(sid).casefold()]
+                guid = ref.get("object_guid")
+                name = ref.get("account_name")
+                if sid:
+                    item = by_sid.get(str(sid).casefold())
+                    if item is None:
+                        continue
                     method = "sid"
+                elif guid:
+                    item = by_guid.get(str(guid).casefold())
+                    if item is None:
+                        continue
+                    method = "object_guid"
+                elif name:
+                    key = f"{str(ref.get('domain') or '').casefold()}\\{str(name).casefold()}"
+                    candidates = by_account.get(key, [])
+                    if len(candidates) != 1:
+                        continue
+                    item = candidates[0]
+                    method = "domain_qualified_account_name"
                 else:
-                    guid = ref.get("object_guid")
-                    if guid and str(guid).casefold() in by_guid:
-                        item = by_guid[str(guid).casefold()]
-                        method = "object_guid"
-                    else:
-                        name = ref.get("account_name")
-                        key = f"{str(ref.get('domain') or '').casefold()}\\{str(name).casefold()}" if name else ""
-                        candidates = by_account.get(key, [])
-                        if len(candidates) != 1:
-                            continue
-                        item = candidates[0]
-                        method = "domain_qualified_account_name"
+                    continue
                 identity_id = item.get("identity_id") or item.get("object_guid") or item.get("object_sid")
                 matched[str(identity_id)] = (item, method)
 
