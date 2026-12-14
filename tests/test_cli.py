@@ -65,7 +65,7 @@ class CliTests(unittest.TestCase):
             root = Path(directory)
             truth = root / "truth.jsonl"
             truth.write_text(
-                '{"scenario_id":"s1","relevant":true}\\n{"scenario_id":"s2","relevant":false}\\n',
+                '{"scenario_id":"s1","relevant":true}\n{"scenario_id":"s2","relevant":false}\n',
                 encoding="utf-8",
             )
             files = {}
@@ -75,7 +75,7 @@ class CliTests(unittest.TestCase):
                 path = root / f"{condition}.jsonl"
                 path.write_text(
                     "".join(
-                        json.dumps({"scenario_id": f"s{i+1}", "relevant": value}) + "\\n"
+                        json.dumps({"scenario_id": f"s{i+1}", "relevant": value}) + "\n"
                         for i, value in enumerate(values)
                     ),
                     encoding="utf-8",
