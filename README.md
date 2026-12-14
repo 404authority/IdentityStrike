@@ -112,7 +112,7 @@ The repository includes two PowerShell collectors:
 - `scripts/Collect-SecurityEvents.ps1`: reads selected events from the local Windows Security log.
 - `scripts/Export-ADSnapshot.ps1`: reads AD users, groups, computers, and direct group memberships using the ActiveDirectory module.
 
-They are designed to be read-only. They have not yet been validated against the completed IdentityStrike domain lab. Follow the [Windows event collection guide](docs/windows-event-collection.md), [AD snapshot guide](docs/active-directory-snapshot-collection.md), and [evidence-handling guide](docs/data-handling-and-evidence.md) before use.
+They are designed to be read-only. They have not yet been validated against the completed IdentityStrike domain lab. Follow the [lab deployment runbook](docs/lab-deployment-and-audit-baseline.md), [Windows event collection guide](docs/windows-event-collection.md), [AD snapshot guide](docs/active-directory-snapshot-collection.md), and [evidence-handling guide](docs/data-handling-and-evidence.md) before use.
 
 **Never commit raw Security logs, AD snapshots, real account names, or unredacted laboratory evidence.** Store authorised evidence in encrypted private storage.
 
