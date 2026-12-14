@@ -99,18 +99,18 @@ class GraphTests(unittest.TestCase):
             {"source_identity_id":"g1","relationship_type":"member_of","target_identity_id":"g2"},
         ]
     def test_finds_nested_membership_chain(self):
-        result = find_membership_paths(self.identities, self.relationships, privileged_group_ids=["g2"])
+        result = find_membership_paths(self.identities, self.relationships, target_group_ids=["g2"])
         self.assertEqual(result[0]["identity_path"], ["u1","g1","g2"])
         self.assertEqual(result[0]["path_length"], 2)
     def test_rejects_non_group_target(self):
         with self.assertRaises(ValueError):
-            find_membership_paths(self.identities, self.relationships, privileged_group_ids=["u1"])
+            find_membership_paths(self.identities, self.relationships, target_group_ids=["u1"])
     def test_respects_max_depth(self):
-        result = find_membership_paths(self.identities, self.relationships, privileged_group_ids=["g2"], max_depth=1)
+        result = find_membership_paths(self.identities, self.relationships, target_group_ids=["g2"], max_depth=1)
         self.assertEqual(result, [])
     def test_rejects_duplicate_identity_ids(self):
         with self.assertRaises(ValueError):
-            find_membership_paths(self.identities + [self.identities[0]], self.relationships, privileged_group_ids=["g2"])
+            find_membership_paths(self.identities + [self.identities[0]], self.relationships, target_group_ids=["g2"])
 
 
 class MetricsTests(unittest.TestCase):
